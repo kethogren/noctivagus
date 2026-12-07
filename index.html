@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#08141c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="The Lost Trail: A Treasure Adventure - a moonlit painterly runner. Run forever: swipe up to jump, swipe down to roll, and grab the gold." />
+  <title>The Lost Trail: A Treasure Adventure</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-s="menu">
+  <div id="game"></div>
+
+  <div id="ui">
+    <div id="vig"></div>
+
+    <header id="hud">
+      <div class="mid"><span id="sc">0</span></div>
+      <div id="batt" role="img" aria-label="Life 100%">
+        <i class="bf"></i><i class="bl"></i><i class="bt"></i>
+        <div class="bw"><i class="fill"></i></div>
+        <i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><i class="sp s4"></i>
+      </div>
+      <small id="hb">Swipe up to jump &middot; Swipe down to roll</small>
+      <div class="right">
+        <div class="chip"><i class="coin"></i><b id="cn">0</b></div>
+        <button class="ib" data-act="pause" aria-label="Pause">❚❚</button>
+      </div>
+    </header>
+
+    <section id="menu" class="screen">
+      <div class="card">
+        <small class="kick">A Treasure Adventure</small>
+        <h1>The Lost Trail</h1>
+        <button class="btn go" data-act="start">Tap to Play</button>
+        <button class="btn sm" data-act="how">How to Play</button>
+        <p class="how">Your hero runs by himself &nbsp;&middot;&nbsp; Swipe &uarr; to jump &nbsp;&middot;&nbsp; Swipe &darr; to roll</p>
+        <div class="stats" id="menuStats"></div>
+      </div>
+    </section>
+
+    <section id="guide" class="screen">
+      <div class="panel gp">
+        <h2>How to Play</h2>
+        <p class="gl">Your hero never stops running. Go as far as you can!</p>
+        <div class="gcards">
+          <div class="gc">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 40V10"/><path d="M12 21 24 9l12 12"/></svg>
+            <b>Swipe up</b><span>or tap to <em>jump</em> over gaps and up onto ledges</span>
+          </div>
+          <div class="gc">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8v30"/><path d="M12 27l12 12 12-12"/></svg>
+            <b>Swipe down</b><span>to <em>roll</em> with a sword slash. In the air it dives</span>
+          </div>
+          <div class="gc">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="14"/><path d="M24 16v16" /><path d="M19 20.5c0-2 2-3 5-3s5 1 5 3-2 3-5 3-5 1-5 3 2 3 5 3 5-1 5-3"/></svg>
+            <b>Grab coins</b><span>Falling in the river costs a life. Watch the green bar</span>
+          </div>
+        </div>
+        <p class="gk">Keyboard: Space / &uarr; jump &middot; &darr; roll &middot; P pause</p>
+        <button class="btn go" data-act="begin">Let&rsquo;s Run!</button>
+        <button class="btn sm" data-act="menu">Back</button>
+      </div>
+    </section>
+
+    <section id="pause" class="screen">
+      <div class="panel">
+        <h2>Paused</h2>
+        <button class="btn go" data-act="resume">Resume</button>
+        <button class="btn" data-act="restart">Restart</button>
+        <button class="btn" data-act="menu">Main Menu</button>
+      </div>
+    </section>
+
+    <section id="over" class="screen">
+      <div class="panel">
+        <h2>Game Over</h2>
+        <p class="big" id="oScore"></p>
+        <p id="oBest"></p>
+        <p id="oCoins"></p>
+        <button class="btn go" data-act="restart">Play Again</button>
+        <button class="btn" data-act="menu">Main Menu</button>
+      </div>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="rotate"><div class="ph"></div><p>Please rotate your phone to landscape</p></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>
